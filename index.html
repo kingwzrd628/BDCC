@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BD Construction Consulting LLC | Beckley & Southern WV</title>
+  <meta name="description" content="Independent construction consulting, owner representation, project management advisory, and quality auditing across Beckley, Raleigh County, and Southern West Virginia." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #0b0e14;
+      --bg-secondary: #121721;
+      --bg-card: #161c28;
+      --border: #252e40;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --accent: #f59e0b; /* Construction amber/gold */
+      --accent-hover: #d97706;
+      --accent-soft: rgba(245, 158, 11, 0.12);
+      --radius: 12px;
+      --max-width: 1120px;
+      --nav-height: 70px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: var(--nav-height);
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ========== STICKY TOP NAVIGATION ========== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      height: var(--nav-height);
+      background: rgba(11, 14, 20, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.5rem;
+    }
+
+    .nav-brand {
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-brand span {
+      color: var(--accent);
+    }
+
+    /* 3-bar Hamburger Menu Button */
+    .menu-toggle {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .menu-toggle:hover {
+      border-color: var(--accent);
+      background: var(--bg-secondary);
+    }
+
+    .menu-toggle .bar {
+      width: 22px;
+      height: 2px;
+      background-color: var(--text-primary);
+      border-radius: 2px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .menu-toggle.active .bar:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    .menu-toggle.active .bar:nth-child(2) {
+      opacity: 0;
+    }
+    .menu-toggle.active .bar:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Dropdown Menu */
+    .dropdown-menu {
+      position: fixed;
+      top: var(--nav-height);
+      right: 1.5rem;
+      width: 240px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55);
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px);
+      transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
+      z-index: 999;
+    }
+
+    .dropdown-menu.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown-menu a {
+      padding: 0.65rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .dropdown-menu a:hover {
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+    }
+
+    .dropdown-menu a.cta-link {
+      margin-top: 0.35rem;
+      background: var(--accent);
+      color: #0b0e14;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .dropdown-menu a.cta-link:hover {
+      background: var(--accent-hover);
+      color: #0b0e14;
+    }
+
+    /* ========== LAYOUT UTILITIES ========== */
+    section {
+      padding: 5rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:nth-child(even) {
+      background-color: var(--bg-secondary);
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .section-subtitle {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      max-width: 680px;
+      margin-bottom: 2.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.85rem 1.65rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: none;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #0b0e14;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ========== HERO SECTION (MOBILE-FIRST BIG SQUARE LOGO) ========== */
+    .hero {
+      padding: 3.5rem 1.5rem 5rem;
+      text-align: center;
+      background: radial-gradient(circle at top center, rgba(245, 158, 11, 0.08), transparent 60%), var(--bg-primary);
+    }
+
+    .logo-box {
+      width: min(78vw, 300px);
+      height: min(78vw, 300px);
+      margin: 0 auto 2rem;
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 1rem;
+    }
+
+    .logo-placeholder {
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .logo-placeholder .monogram {
+      font-size: clamp(3rem, 12vw, 4.5rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .logo-placeholder .logo-text {
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 6vw, 3.35rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .hero-sub {
+      color: var(--text-secondary);
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      max-width: 680px;
+      margin: 0 auto 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      justify-content: center;
+    }
+
+    /* ========== GRIDS & CARDS ========== */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+      color: var(--text-primary);
+    }
+
+    .card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .card-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .callout-note {
+      margin-top: 2rem;
+      padding: 1.15rem 1.4rem;
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+
+    /* ========== CREDIBILITY BAR ========== */
+    .cred-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+    }
+
+    .cred-item strong {
+      display: block;
+      color: var(--accent);
+      font-size: 0.95rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .cred-item span {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    /* ========== FAQ ACCORDION ========== */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-top: 2rem;
+    }
+
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+    }
+
+    .faq-item summary {
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text-primary);
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      color: var(--accent);
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .faq-item p {
+      margin-top: 0.8rem;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    /* ========== ABOUT HIGHLIGHTS ========== */
+    .about-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      margin-top: 1.25rem;
+    }
+
+    .about-list li {
+      position: relative;
+      padding-left: 1.4rem;
+      color: var(--text-secondary);
+    }
+
+    .about-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* ========== CONTACT SECTION ========== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .contact-info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+    }
+
+    .contact-method {
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-method:last-child {
+      margin-bottom: 0;
+    }
+
+    .contact-method .label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      margin-bottom: 0.25rem;
+    }
+
+    .contact-method a,
+    .contact-method p {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .contact-method a.primary-email {
+      color: var(--accent);
+      font-size: 1.2rem;
+    }
+
+    .contact-method a:hover {
+      text-decoration: underline;
+    }
+
+    .contact-form {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: var(--text-primary);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 0.9rem;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      background: var(--bg-primary);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STICKY TOP NAV -->
+  <header class="navbar">
+    <a href="#top" class="nav-brand">BD Construction <span>Consulting</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+  </header>
+
+  <!-- 3-BAR DROPDOWN MENU -->
+  <nav class="dropdown-menu" id="dropdownMenu" aria-label="Section navigation">
+    <a href="#top">Home</a>
+    <a href="#challenges">Why Consulting</a>
+    <a href="#services">Services</a>
+    <a href="#how-it-works">How It Works</a>
+    <a href="#about">About</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact" class="cta-link">Request a Project Review</a>
+  </nav>
+
+  <!-- 1. HERO SECTION -->
+  <section id="top" class="hero">
+    <div class="container">
+      <!-- Replace the logo-placeholder div below with <img src="your-logo.png" alt="BD Construction Consulting LLC Logo" /> -->
+      <div class="logo-box">
+        <div class="logo-placeholder">
+          <div class="monogram">BD</div>
+          <div class="logo-text">Construction<br>Consulting LLC</div>
+        </div>
+      </div>
+
+      <h1>Protect Your Build.<br>Keep Your Project on Track.</h1>
+      <p class="hero-sub">
+        Independent construction consulting, owner representation, and quality auditing for homeowners and property owners across Beckley, Raleigh County, and Southern West Virginia.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Schedule a Consultation</a>
+        <a href="#how-it-works" class="btn btn-outline">See How It Works ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. THE PROBLEM / EMPATHY STRIP -->
+  <section id="challenges">
+    <div class="container">
+      <span class="section-label">The Reality of Building</span>
+      <h2 class="section-title">Building or renovating is a major investment—you shouldn't have to navigate it alone.</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Unclear Quotes &amp; Scope Creep</h3>
+          <p>Not sure if a contractor’s bid is fair, complete, or hiding vague allowances that turn into expensive change orders later?</p>
+        </div>
+        <div class="card">
+          <h3>Quality Concerns</h3>
+          <p>Want an independent set of eyes checking foundations, drainage, framing, or mechanical work before it gets covered up?</p>
+        </div>
+        <div class="card">
+          <h3>Schedule &amp; Communication Gaps</h3>
+          <p>Feeling overwhelmed tracking timelines, contractor questions, and site progress on your own while balancing work and life?</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SERVICES SECTION -->
+  <section id="services">
+    <div class="container">
+      <span class="section-label">Services</span>
+      <h2 class="section-title">Independent Advice Strictly on Your Side of the Table</h2>
+      <p class="section-subtitle">
+        Whether you need a single pre-contract bid review or ongoing milestone audits during a build, services are tailored to your project.
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-num">01</div>
+          <h3>Owner Representation</h3>
+          <p>I act as your advocate from planning through final walkthrough—reviewing bids, tracking schedules, vetting change orders, and keeping communication clear with contractors.</p>
+        </div>
+        <div class="card">
+          <div class="card-num">02</div>
+          <h3>Quality &amp; Site Auditing</h3>
+          <p>Independent, boots-on-the-ground inspections at critical milestones (site prep, drainage, foundations, concrete, framing, mechanicals, and punch list) with photo-documented reports.</p>
+        </div>
+        <div class="card">
+          <div class="card-num">03</div>
+          <h3>Project Management Advisory</h3>
+          <p>Practical guidance on budgeting, phasing, permitting, and scope definition before you sign—so your build starts with a solid, realistic plan.</p>
+        </div>
+      </div>
+
+      <div class="callout-note">
+        <strong>Advisory only—zero conflicts of interest.</strong> I do not compete to bid on your build. My sole job is protecting your budget, schedule, and build quality.
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CREDIBILITY BAR -->
+  <section id="credentials">
+    <div class="container">
+      <span class="section-label">Credentials</span>
+      <h2 class="section-title">Engineering Discipline Meets Field Experience</h2>
+      <div class="grid-4">
+        <div class="cred-item">
+          <strong>Mechanical Engineering</strong>
+          <span>B.S. in Mechanical Engineering, University of Pittsburgh</span>
+        </div>
+        <div class="cred-item">
+          <strong>Project Leadership</strong>
+          <span>6+ years engineering design &amp; heavy industrial project management</span>
+        </div>
+        <div class="cred-item">
+          <strong>Hands-On Trades</strong>
+          <span>Foundations, carpentry, concrete, walkways, and drainage systems</span>
+        </div>
+        <div class="cred-item">
+          <strong>WV Licensed</strong>
+          <span>West Virginia Residential Contractor License Holder</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. HOW IT WORKS -->
+  <section id="how-it-works">
+    <div class="container">
+      <span class="section-label">How It Works</span>
+      <h2 class="section-title">A Straightforward 3-Step Process</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-num">1</div>
+          <h3>Initial Call or Email</h3>
+          <p>Share your project details, timeline, location, and where you feel stuck or want a second set of eyes.</p>
+        </div>
+        <div class="card">
+          <div class="card-num">2</div>
+          <h3>Tailored Scope</h3>
+          <p>We agree on a clear flat-fee or hourly advisory plan—whether it's a one-time bid review or ongoing milestone audits.</p>
+        </div>
+        <div class="card">
+          <div class="card-num">3</div>
+          <h3>Confident Execution</h3>
+          <p>You receive clear written takeaways, site photos, and actionable recommendations you can hand straight to your builder.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. ABOUT SECTION (NO HEADSHOTS) -->
+  <section id="about">
+    <div class="container">
+      <span class="section-label">About</span>
+      <h2 class="section-title">Bridging Drawings on a Screen &amp; Boots in the Mud</h2>
+      <p class="section-subtitle">
+        BD Construction Consulting LLC is a West Virginia-based consulting firm led by a mechanical engineer with deep, hands-on residential and commercial construction roots.
+      </p>
+      <div class="card">
+        <ul class="about-list">
+          <li><strong>Engineering &amp; Leadership Background:</strong> Over six years managing mechanical engineering design, feasibility studies, cost-effectiveness analyses, and shop/vendor coordination for heavy industrial equipment.</li>
+          <li><strong>Hands-On Construction Experience:</strong> Over a decade working in residential and commercial contracting—building foundations, additions, walkways, driveways, concrete pours, and drainage systems.</li>
+          <li><strong>Local West Virginia Roots:</strong> Licensed WV residential contractor and active community advisor overseeing advanced trail-build projects in Raleigh County.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FAQ SECTION -->
+  <section id="faq">
+    <div class="container">
+      <span class="section-label">FAQ</span>
+      <h2 class="section-title">Common Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Do you act as the general contractor on my project?</summary>
+          <p>No. BD Construction Consulting LLC provides strictly independent advice, owner representation, and auditing. That keeps everything transparent with zero conflict of interest.</p>
+        </details>
+        <details class="faq-item">
+          <summary>When is the best time to bring you in?</summary>
+          <p>Ideally before you sign a construction contract so we can review the scope, drawings, and quotes together. However, milestone quality audits can begin at any stage of a build or remodel.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What areas do you serve?</summary>
+          <p>Beckley, Bradley, Raleigh County, and surrounding Southern West Virginia communities. Remote bid and plan reviews are also available.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. CONTACT SECTION -->
+  <section id="contact">
+    <div class="container">
+      <span class="section-label">Contact</span>
+      <h2 class="section-title">Planning a Build or Remodel? Let’s Review It Before You Sign.</h2>
+      <p class="section-subtitle">
+        Email is the fastest way to reach me with project details or quote attachments. I typically respond within 1 business day.
+      </p>
+
+      <div class="contact-grid">
+        <!-- Direct Contact Card -->
+        <div class="contact-info-card">
+          <div class="contact-method">
+            <div class="label">Primary Contact — Email</div>
+            <a href="mailto:bdcc@gmail.com" class="primary-email">bdcc@gmail.com</a>
+          </div>
+          <div class="contact-method">
+            <div class="label">Phone</div>
+            <a href="tel:6812385420">681-238-5420</a>
+          </div>
+          <div class="contact-method">
+            <div class="label">Service Area</div>
+            <p>Beckley, Raleigh County &amp; Southern WV</p>
+          </div>
+          <div class="contact-method">
+            <div class="label">Response Time</div>
+            <p>Typically within 1 business day</p>
+          </div>
+        </div>
+
+        <!-- Mailto Form (Works natively on GitHub Pages without a backend) -->
+        <form class="contact-form" id="contactForm">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" placeholder="Full name" required />
+          </div>
+          <div class="form-group">
+            <label for="reply">Your Email or Phone</label>
+            <input type="text" id="reply" name="reply" placeholder="you@example.com or phone number" required />
+          </div>
+          <div class="form-group">
+            <label for="projectType">Project Type</label>
+            <select id="projectType" name="projectType">
+              <option value="Bid Review">Pre-Construction / Bid Review</option>
+              <option value="Quality Audit">Milestone Quality Audit</option>
+              <option value="Owner Representation">Ongoing Owner Representation</option>
+              <option value="New Build / Addition">New Build or Addition</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Brief Project Description &amp; Location</label>
+            <textarea id="message" name="message" placeholder="Tell me about your build, timeline, and location..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send via Email</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="#top">Home</a>
+        <a href="#services">Services</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <p>© 2026 BD Construction Consulting LLC | Beckley, WV. Independent construction consulting and owner representation.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Sticky 3-bar dropdown menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const dropdownMenu = document.getElementById('dropdownMenu');
+    const menuLinks = dropdownMenu.querySelectorAll('a');
+
+    function closeMenu() {
+      menuToggle.classList.remove('active');
+      dropdownMenu.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    menuToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = dropdownMenu.classList.toggle('open');
+      menuToggle.classList.toggle('active', isOpen);
+      menuToggle.setAttribute('aria-expanded', isOpen);
+    });
+
+    // Close menu when clicking a link
+    menuLinks.forEach((link) => {
+      link.addEventListener('click', closeMenu);
+    });
+
+    // Close menu when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!dropdownMenu.contains(e.target) && !menuToggle.contains(e.target)) {
+        closeMenu();
+      }
+    });
+
+    // Native email submission for static GitHub Pages
+    document.getElementById('contactForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const reply = document.getElementById('reply').value.trim();
+      const projectType = document.getElementById('projectType').value;
+      const message = document.getElementById('message').value.trim();
+
+      const subject = encodeURIComponent(`Project Review Request: ${projectType} - ${name}`);
+      const body = encodeURIComponent(
+        `Name: ${name}\nContact: ${reply}\nProject Type: ${projectType}\n\nDetails:\n${message}`
+      );
+
+      window.location.href = `mailto:bdcc@gmail.com?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
